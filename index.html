@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataformas Educativas e Inteligencia Artificial</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px;
+            height: calc(100vh - 120px);
+            background: white;
+            margin: 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .slide h2 {
+            color: #4a5568;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin: 25px 0 15px 0;
+        }
+
+        .slide p, .slide li {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .slide ul {
+            padding-left: 25px;
+        }
+
+        .slide li {
+            margin-bottom: 12px;
+        }
+
+        .icon {
+            font-size: 2rem;
+            color: #667eea;
+        }
+
+        .cover-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .cover-slide h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            border: none;
+            color: white;
+        }
+
+        .cover-slide .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cover-slide .author-info {
+            background: rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #4a5568;
+            z-index: 1000;
+        }
+
+        .advantages-disadvantages {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .advantage-box, .disadvantage-box {
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid;
+        }
+
+        .advantage-box {
+            background: #f0fff4;
+            border-left-color: #38a169;
+        }
+
+        .disadvantage-box {
+            background: #fff5f5;
+            border-left-color: #e53e3e;
+        }
+
+        .ai-platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .platform-card {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .activity-list {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .activity-item {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                margin: 10px;
+                padding: 20px;
+                height: calc(100vh - 80px);
+            }
+            
+            .slide h1 {
+                font-size: 2rem;
+            }
+            
+            .advantages-disadvantages {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation {
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">11</span>
+        </div>
+
+        <!-- Diapositiva 1: Portada -->
+        <div class="slide active cover-slide">
+            <div class="icon">🎓💻</div>
+            <h1>Plataformas Educativas e Inteligencia Artificial</h1>
+            <div class="subtitle">Transformando el Futuro de la Educación</div>
+            <div class="author-info">
+                <h3>Ing. Samir Neptali Reyes</h3>
+                <p>Asignatura: informática Aplicada</p>
+                <p>Institución: Instituto Vado Ancho</p>
+            </div>
+        </div>
+
+        <!-- Diapositiva 2: Definición de Plataformas Educativas -->
+        <div class="slide">
+            <h2><span class="icon">🌐</span>Definición de Plataformas Educativas en Línea</h2>
+            <p>Las <strong>plataformas educativas en línea</strong> son sistemas digitales diseñados para facilitar el proceso de enseñanza-aprendizaje a través de internet.</p>
+            
+            <h3>Características principales:</h3>
+            <ul>
+                <li><strong>Accesibilidad:</strong> Disponibles 24/7 desde cualquier dispositivo con conexión a internet</li>
+                <li><strong>Interactividad:</strong> Permiten la comunicación entre estudiantes y docentes</li>
+                <li><strong>Gestión de contenidos:</strong> Organizan materiales educativos de forma estructurada</li>
+                <li><strong>Seguimiento del progreso:</strong> Monitorean el avance académico de los estudiantes</li>
+                <li><strong>Evaluación automatizada:</strong> Incluyen herramientas para exámenes y calificaciones</li>
+            </ul>
+
+            <h3>Ejemplos populares:</h3>
+            <p>Moodle, Google Classroom, Canvas, Blackboard, Edmodo, Microsoft Teams for Education</p>
+        </div>
+
+        <!-- Diapositiva 3: Requerimientos Hardware -->
+        <div class="slide">
+            <h2><span class="icon">💻</span>Requerimientos de Hardware</h2>
+            
+            <h3>Dispositivos necesarios:</h3>
+            <ul>
+                <li><strong>Computadora:</strong> PC o laptop con al menos 4GB de RAM</li>
+                <li><strong>Dispositivos móviles:</strong> Tablet o smartphone (alternativa)</li>
+                <li><strong>Conexión a internet:</strong> Banda ancha estable (mínimo 5 Mbps)</li>
+                <li><strong>Periféricos:</strong>
+                    <ul>
+                        <li>Cámara web (para videoconferencias)</li>
+                        <li>Micrófono y auriculares</li>
+                        <li>Impresora (opcional)</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Especificaciones mínimas recomendadas:</h3>
+            <ul>
+                <li>Procesador: Intel Core i3 o equivalente</li>
+                <li>Memoria RAM: 4GB (8GB recomendado)</li>
+                <li>Almacenamiento: 50GB libres</li>
+                <li>Pantalla: Resolución mínima 1024x768</li>
+            </ul>
+        </div>
+
+        <!-- Diapositiva 4: Requerimientos Software -->
+        <div class="slide">
+            <h2><span class="icon">⚙️</span>Requerimientos de Software</h2>
+            
+            <h3>Sistema operativo:</h3>
+            <ul>
+                <li>Windows 10 o superior</li>
+                <li>macOS 10.14 o superior</li>
+                <li>Linux (distribuciones actuales)</li>
+                <li>Android 8.0+ / iOS 12+ (dispositivos móviles)</li>
+            </ul>
+
+            <h3>Navegadores web compatibles:</h3>
+            <ul>
+                <li>Google Chrome (recomendado)</li>
+                <li>Mozilla Firefox</li>
+                <li>Microsoft Edge</li>
+                <li>Safari (para macOS/iOS)</li>
+            </ul>
+
+            <h3>Software adicional:</h3>
+            <ul>
+                <li><strong>Lectores de PDF:</strong> Adobe Reader, Foxit</li>
+                <li><strong>Suite ofimática:</strong> Microsoft Office, Google Workspace, LibreOffice</li>
+                <li><strong>Reproductores multimedia:</strong> VLC, Windows Media Player</li>
+                <li><strong>Antivirus actualizado</strong></li>
+            </ul>
+        </div>
+
+        <!-- Diapositiva 5: Organización del Horario -->
+        <div class="slide">
+            <h2><span class="icon">📅</span>Organización del Horario Asincrónico</h2>
+            
+            <h3>Principios de la formación asincrónica:</h3>
+            <ul>
+                <li><strong>Flexibilidad temporal:</strong> Estudia cuando mejor te convenga</li>
+                <li><strong>Ritmo personalizado:</strong> Avanza según tu capacidad de aprendizaje</li>
+                <li><strong>Acceso permanente:</strong> Materiales disponibles las 24 horas</li>
+            </ul>
+
+            <h3>Estrategias de organización:</h3>
+            <ul>
+                <li><strong>Establece rutinas:</strong> Dedica horarios fijos al estudio</li>
+                <li><strong>Planifica semanalmente:</strong> Revisa tareas y fechas límite</li>
+                <li><strong>Divide el tiempo:</strong> Sesiones de 45-60 minutos con descansos</li>
+                <li><strong>Prioriza actividades:</strong> Urgente vs. importante</li>
+                <li><strong>Usa recordatorios:</strong> Calendarios digitales y notificaciones</li>
+            </ul>
+
+            <h3>Herramientas recomendadas:</h3>
+            <p>Google Calendar, Trello, Notion, Microsoft To-Do, aplicaciones de gestión del tiempo</p>
+        </div>
+
+        <!-- Diapositiva 6: Ventajas y Desventajas -->
+        <div class="slide">
+            <h2><span class="icon">⚖️</span>Ventajas y Desventajas</h2>
+            
+            <div class="advantages-disadvantages">
+                <div class="advantage-box">
+                    <h3>✅ Ventajas</h3>
+                    <ul>
+                        <li>Flexibilidad horaria</li>
+                        <li>Acceso desde cualquier lugar</li>
+                        <li>Ritmo personalizado</li>
+                        <li>Costos reducidos</li>
+                        <li>Variedad de recursos multimedia</li>
+                        <li>Seguimiento automatizado</li>
+                        <li>Comunicación asincrónica</li>
+                        <li>Actualización constante</li>
+                    </ul>
+                </div>
+                
+                <div class="disadvantage-box">
+                    <h3>❌ Desventajas</h3>
+                    <ul>
+                        <li>Requiere autodisciplina</li>
+                        <li>Dependencia tecnológica</li>
+                        <li>Menor interacción social</li>
+                        <li>Problemas de conectividad</li>
+                        <li>Curva de aprendizaje tecnológico</li>
+                        <li>Posible aislamiento</li>
+                        <li>Distracciones digitales</li>
+                        <li>Evaluación limitada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 7: Qué es la IA -->
+        <div class="slide">
+            <h2><span class="icon">🤖</span>¿Qué es la Inteligencia Artificial?</h2>
+            
+            <p>La <strong>Inteligencia Artificial (IA)</strong> es una rama de la informática que busca crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana.</p>
+
+            <h3>Características de la IA:</h3>
+            <ul>
+                <li><strong>Aprendizaje:</strong> Capacidad de mejorar con la experiencia</li>
+                <li><strong>Razonamiento:</strong> Procesamiento lógico de información</li>
+                <li><strong>Percepción:</strong> Interpretación de datos sensoriales</li>
+                <li><strong>Procesamiento de lenguaje:</strong> Comprensión y generación de texto</li>
+                <li><strong>Resolución de problemas:</strong> Encontrar soluciones eficientes</li>
+            </ul>
+
+            <h3>Tipos de IA:</h3>
+            <ul>
+                <li><strong>IA Débil:</strong> Especializada en tareas específicas</li>
+                <li><strong>IA Fuerte:</strong> Inteligencia general (aún en desarrollo)</li>
+                <li><strong>Machine Learning:</strong> Aprendizaje automático a partir de datos</li>
+                <li><strong>Deep Learning:</strong> Redes neuronales profundas</li>
+            </ul>
+        </div>
+
+        <!-- Diapositiva 8: Aplicaciones de la IA -->
+        <div class="slide">
+            <h2><span class="icon">🔧</span>Aplicaciones de la Inteligencia Artificial</h2>
+            
+            <h3>En la vida cotidiana:</h3>
+            <ul>
+                <li><strong>Asistentes virtuales:</strong> Siri, Alexa, Google Assistant</li>
+                <li><strong>Recomendaciones:</strong> Netflix, Spotify, Amazon</li>
+                <li><strong>Navegación:</strong> GPS inteligente, Waze</li>
+                <li><strong>Fotografía:</strong> Reconocimiento facial, filtros automáticos</li>
+            </ul>
+
+            <h3>En sectores profesionales:</h3>
+            <ul>
+                <li><strong>Medicina:</strong> Diagnóstico por imágenes, descubrimiento de fármacos</li>
+                <li><strong>Finanzas:</strong> Detección de fraudes, trading algorítmico</li>
+                <li><strong>Transporte:</strong> Vehículos autónomos, optimización de rutas</li>
+                <li><strong>Manufactura:</strong> Control de calidad, mantenimiento predictivo</li>
+                <li><strong>Educación:</strong> Tutores virtuales, personalización del aprendizaje</li>
+            </ul>
+
+            <h3>En educación específicamente:</h3>
+            <ul>
+                <li>Sistemas de tutoría inteligente</li>
+                <li>Evaluación automatizada</li>
+                <li>Generación de contenido educativo</li>
+                <li>Análisis del rendimiento estudiantil</li>
+            </ul>
+        </div>
+
+        <!-- Diapositiva 9: Plataformas de IA Populares -->
+        <div class="slide">
+            <h2><span class="icon">🌟</span>Plataformas de IA Más Populares</h2>
+            
+            <div class="ai-platforms">
+                <div class="platform-card">
+                    <h3>🤖 ChatGPT</h3>
+                    <p><strong>Función:</strong> Conversación y generación de texto</p>
+                    <p><strong>Uso educativo:</strong> Explicaciones, resolución de dudas, creación de contenido</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>🎨 DALL-E / Midjourney</h3>
+                    <p><strong>Función:</strong> Generación de imágenes</p>
+                    <p><strong>Uso educativo:</strong> Ilustraciones, material visual, creatividad</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>📝 Grammarly</h3>
+                    <p><strong>Función:</strong> Corrección de escritura</p>
+                    <p><strong>Uso educativo:</strong> Mejora de redacción, corrección gramatical</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>🔍 Google Bard</h3>
+                    <p><strong>Función:</strong> Búsqueda inteligente y conversación</p>
+                    <p><strong>Uso educativo:</strong> Investigación, síntesis de información</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>💻 GitHub Copilot</h3>
+                    <p><strong>Función:</strong> Asistente de programación</p>
+                    <p><strong>Uso educativo:</strong> Aprendizaje de código, desarrollo de software</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>🎵 Mubert</h3>
+                    <p><strong>Función:</strong> Generación de música</p>
+                    <p><strong>Uso educativo:</strong> Creación de contenido multimedia</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 10: Más Plataformas de IA -->
+        <div class="slide">
+            <h2><span class="icon">🚀</span>Otras Plataformas de IA Relevantes</h2>
+            
+            <div class="ai-platforms">
+                <div class="platform-card">
+                    <h3>📊 Tableau</h3>
+                    <p><strong>Función:</strong> Análisis de datos con IA</p>
+                    <p><strong>Uso educativo:</strong> Visualización de datos académicos</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>🎬 Synthesia</h3>
+                    <p><strong>Función:</strong> Creación de videos con avatares IA</p>
+                    <p><strong>Uso educativo:</strong> Contenido educativo personalizado</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>📚 Quillbot</h3>
+                    <p><strong>Función:</strong> Parafraseo y mejora de textos</p>
+                    <p><strong>Uso educativo:</strong> Reescritura académica, resúmenes</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>🧠 Coursera AI</h3>
+                    <p><strong>Función:</strong> Recomendaciones de cursos personalizadas</p>
+                    <p><strong>Uso educativo:</strong> Rutas de aprendizaje adaptativas</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>🔬 Wolfram Alpha</h3>
+                    <p><strong>Función:</strong> Motor de conocimiento computacional</p>
+                    <p><strong>Uso educativo:</strong> Resolución de problemas matemáticos y científicos</p>
+                </div>
+                
+                <div class="platform-card">
+                    <h3>📖 Socratic by Google</h3>
+                    <p><strong>Función:</strong> Asistente de tareas escolares</p>
+                    <p><strong>Uso educativo:</strong> Ayuda con deberes y explicaciones paso a paso</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 11: Actividades para Alumnos -->
+        <div class="slide">
+            <h2><span class="icon">📋</span>Actividades para los Alumnos</h2>
+            
+            <div class="activity-list">
+                <div class="activity-item">
+                    <h3>🔍 Actividad 1: Investigación de Plataformas</h3>
+                    <p>Investiga y compara tres plataformas educativas diferentes. Crea una tabla comparativa que incluya características, ventajas, desventajas y costos. Presenta tus hallazgos en un documento de 2 páginas.</p>
+                </div>
+                
+                <div class="activity-item">
+                    <h3>📅 Actividad 2: Planificación Personal</h3>
+                    <p>Diseña tu horario de estudio semanal para un curso asincrónico. Incluye tiempo para revisar materiales, participar en foros, realizar tareas y estudiar para exámenes. Utiliza una herramienta digital como Google Calendar.</p>
+                </div>
+                
+                <div class="activity-item">
+                    <h3>🤖 Actividad 3: Exploración de IA</h3>
+                    <p>Prueba al menos dos plataformas de IA mencionadas en la presentación. Documenta tu experiencia: qué tareas realizaste, qué resultados obtuviste y cómo podrían ayudarte en tus estudios. Escribe un reporte de 1 página por plataforma.</p>
+                </div>
+                
+                <div class="activity-item">
+                    <h3>💡 Actividad 4: Propuesta de Mejora</h3>
+                    <p>Identifica un problema común en el aprendizaje en línea y propón una solución utilizando IA. Describe el problema, tu solución propuesta y cómo la IA podría implementarse. Presenta tu idea en un formato de presentación de 5 diapositivas.</p>
+                </div>
+                
+                <div class="activity-item">
+                    <h3>🎯 Actividad 5: Evaluación Crítica</h3>
+                    <p>Analiza las implicaciones éticas del uso de IA en educación. Considera aspectos como privacidad, dependencia tecnológica, y equidad en el acceso. Escribe un ensayo reflexivo de 500 palabras sobre tus conclusiones.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9953d53ca1a16c1b',t:'MTc2MTU4NTMwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
